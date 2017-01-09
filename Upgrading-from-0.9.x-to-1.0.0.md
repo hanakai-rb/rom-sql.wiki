@@ -53,3 +53,37 @@ class Posts < ROM::Relation[:sql]
   end
 end
 ```
+
+## Enhanced Query DSL
+
+There are 3 extensions in query DSL that are built on top of Sequel and provide additional features based on Schema APIs. This is a backward incompatible change as using symbols with underscores for qualifying/renaming columns no longer works.
+
+IMPORTANT: **in the 1.0.0 final we may re-introduce original Sequel API to make upgrading simpler, and make the new API an opt-in module. This depends on the feedback from users who tried to upgrade to beta**
+
+### Projection with blocks
+
+``` ruby
+class Users < ROM::Relation[:sql]
+  schema(infer: true)
+
+  # 0.9.x
+  def list
+    select(:users__id, :users__name).order(:users__id)
+  end
+
+  # 1.0.0
+  def list
+    # shortcut
+    qualified.order { id.qualified }
+
+    # or explicit with blocks
+    select { [id.qualifed, name.qualified] }.order { id.qualified }
+  end
+end
+```
+
+## Frozen datasets
+
+Sequel 5.0.0 will use frozen datasets by default, in 4.42 there's `:freeze_datasets` extension and rom-sql 1.0.0 enables it by default.
+
+**If you rely on datasets mutations, it will no longer work**
