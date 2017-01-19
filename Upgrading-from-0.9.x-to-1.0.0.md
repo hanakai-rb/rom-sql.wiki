@@ -58,7 +58,27 @@ end
 
 There are 3 extensions in query DSL that are built on top of Sequel and provide additional features based on Schema APIs. This is a backward incompatible change as using symbols with underscores for qualifying/renaming columns no longer works.
 
-IMPORTANT: **in the 1.0.0 final we may re-introduce original Sequel API to make upgrading simpler, and make the new API an opt-in module. This depends on the feedback from users who tried to upgrade to beta**
+### Legacy Sequel API
+
+If you have a lot of relations that rely on sequel-specific syntax, which means:
+
+* qualifying or renaming columns using underscores in symbols like `users__user_name___name`
+* using blocks with `select`, `select_append`, `where` and `order`
+
+And you don't feel like changing that now, you can include legacy API in your relations and things will continue to work the same as in rom-sql 0.9.x:
+
+``` ruby
+class Users < ROM::Relation[:sql]
+  include ROM::SQL::Relation::SequelAPI
+
+  def list
+    # this will continue to work
+    select(:users__id, :users__name)
+  end
+end
+```
+
+Notice that **this API will be deprecated in 1.1.0 and removed in 2.0.0** so *please* upgrade soon :)
 
 ### Projection with blocks
 
