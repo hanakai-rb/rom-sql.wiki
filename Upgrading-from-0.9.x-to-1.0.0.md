@@ -99,6 +99,16 @@ class Users < ROM::Relation[:sql]
     # or explicit with blocks
     select { [id.qualifed, name.qualified] }.order { id.qualified }
   end
+
+  # using SQL functions in 0.9.x
+  def list_with_count
+    select { [count(id).as(:count)] }
+  end
+
+  # using SQL functions in 1.0.0
+  def list_with_count
+    select { [int::count(id).as(:count)] }
+  end
 end
 ```
 
