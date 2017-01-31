@@ -112,6 +112,16 @@ class Users < ROM::Relation[:sql]
 end
 ```
 
+## PG types & extensions
+
+All PG types and extensions are automatically loaded now. So if you still require those manually and see errors like this:
+
+``` ruby
+LoadError: cannot load such file -- rom/sql/types/pg
+```
+
+...then simply remove requires.
+
 ## Frozen datasets
 
 Sequel 5.0.0 will use frozen datasets by default, in 4.42 there's `:freeze_datasets` extension and rom-sql 1.0.0 enables it by default.
